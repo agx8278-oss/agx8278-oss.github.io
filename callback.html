@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>TikTok 授權 Authorization – 自在人生 ZiZai Life</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html"><img src="images/icon.jpg" alt="">自在人生 ZiZai Life</a>
+  <nav>
+    <a href="index.html">首頁 Home</a>
+    <a href="terms.html">服務條款 Terms of Service</a>
+    <a href="privacy.html">隱私權政策 Privacy Policy</a>
+  </nav>
+</header>
+<main>
+<h1>TikTok 授權 Authorization</h1>
+<div id="ok" hidden>
+  <p>✅ 授權成功！請複製下面的授權碼，貼回 ZiZai Life Publisher 完成連結。授權碼只在你的瀏覽器上顯示，不會傳送到任何伺服器，並會在幾分鐘內失效。</p>
+  <p class="en">Authorization succeeded. Copy the code below and paste it into ZiZai Life Publisher to finish connecting. The code is shown only in your browser, is never sent to any server, and expires within minutes.</p>
+  <span class="code" id="code"></span>
+  <p><button class="btn" id="copy">複製授權碼 Copy code</button> <span id="copied" class="en" hidden>已複製 Copied</span></p>
+  <p class="en" id="state-warn" hidden>⚠️ 驗證碼（state）不符，請回首頁重新授權。The state value does not match; please start again from the home page.</p>
+</div>
+<div id="err" hidden>
+  <p>❌ 授權沒有完成：<span id="err-msg"></span></p>
+  <p class="en">Authorization was not completed. You can <a href="index.html#publisher">try again</a>.</p>
+</div>
+<div id="none">
+  <p>這是 TikTok 授權完成後的返回頁面。請從<a href="index.html#publisher">首頁</a>開始連結 TikTok 帳號。</p>
+  <p class="en">This is the page TikTok returns to after authorization. Start from the <a href="index.html#publisher">home page</a> to connect your TikTok account.</p>
+</div>
+</main>
+<footer class="site">
+  <span>© 2026 自在人生 ZiZai Life</span>
+  <a href="terms.html">服務條款 Terms of Service</a>
+  <a href="privacy.html">隱私權政策 Privacy Policy</a>
+</footer>
+<script>
+  const q = new URLSearchParams(location.search);
+  const show = id => { document.getElementById("none").hidden = true; document.getElementById(id).hidden = false; };
+  if (q.get("code")) {
+    show("ok");
+    document.getElementById("code").textContent = q.get("code");
+    const expected = sessionStorage.getItem("tiktok_state");
+    if (expected && q.get("state") !== expected) document.getElementById("state-warn").hidden = false;
+    document.getElementById("copy").onclick = () =>
+      navigator.clipboard.writeText(q.get("code")).then(() => { document.getElementById("copied").hidden = false; });
+    history.replaceState(null, "", location.pathname);   // drop the code from the address bar
+  } else if (q.get("error")) {
+    show("err");
+    document.getElementById("err-msg").textContent = q.get("error_description") || q.get("error");
+  }
+</script>
+</body>
+</html>
